@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تيلاد · Telad — تجربة قهوة مسائية في جدة</title>
+<meta name="description" content="تيلاد Telad — قهوة مختصة ومطبخ حرفي في أجواء مسائية دافئة على شاطئ جدة. برجر الفحم، فطور فاخر، حلويات. تقييم ٤٫٣★ على خرائط جوجل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12100e; --bg-2:#1a1714; --panel:#211c18; --panel-2:#2a231d;
+  --espresso:#3a2c20; --cream:#f2e7d5; --muted:#b6a892; --faint:#7d715f;
+  --gold:#d8b25f; --gold-d:#c39a44; --line:rgba(216,178,95,.16);
+  --shadow:0 30px 70px -30px rgba(0,0,0,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--cream);line-height:1.8;overflow-x:hidden}
+h1,h2,h3{line-height:1.32;font-weight:800}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+.en{font-family:'Cormorant Garamond',serif;letter-spacing:1px}
+.gold{color:var(--gold)}
+
+/* preloader */
+#pre{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#pre .m{font-weight:800;font-size:2.6rem;letter-spacing:3px;color:var(--gold);opacity:0;animation:fadein .9s forwards}
+#pre .e{font-family:'Cormorant Garamond',serif;letter-spacing:6px;color:var(--muted)}
+@keyframes fadein{to{opacity:1}}
+#pre .dot{display:flex;gap:8px}
+#pre .dot i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:bl 1s infinite alternate}
+#pre .dot i:nth-child(2){animation-delay:.2s}#pre .dot i:nth-child(3){animation-delay:.4s}
+@keyframes bl{to{opacity:.2}}
+
+/* top nav — centered pill */
+header{position:fixed;top:0;inset-inline:0;z-index:900;display:flex;justify-content:center;padding:20px 0;transition:.35s}
+.nav-pill{display:flex;align-items:center;gap:34px;background:rgba(26,23,20,.6);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:60px;padding:10px 14px 10px 26px;transition:.35s}
+header.solid{padding:12px 0}
+header.solid .nav-pill{background:rgba(18,16,14,.92);box-shadow:0 10px 40px -18px rgba(0,0,0,.7)}
+.nav-pill .logo{font-weight:800;font-size:1.35rem;color:var(--cream)}
+.nav-pill .logo .en{font-size:.85rem;color:var(--gold);display:block;margin-top:-6px}
+.nav-pill nav{display:flex;gap:26px}
+.nav-pill nav a{font-weight:500;color:var(--muted);font-size:.98rem;transition:.3s;position:relative}
+.nav-pill nav a:hover{color:var(--cream)}
+.nav-pill .cta{background:var(--gold);color:#231d16!important;padding:9px 20px;border-radius:40px;font-weight:700;transition:.3s}
+.nav-pill .cta:hover{background:var(--gold-d);box-shadow:0 8px 24px -8px rgba(216,178,95,.5)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2.5px;background:var(--gold);border-radius:2px;transition:.3s}
+
+/* mobile menu */
+.menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;background:var(--panel);z-index:950;transform:translateX(106%);transition:.34s cubic-bezier(.6,.2,.2,1);box-shadow:-20px 0 60px -20px rgba(0,0,0,.7);padding:90px 30px 30px;display:flex;flex-direction:column;gap:6px;border-inline-start:1px solid var(--line)}
+.menu.open{transform:translateX(0)}
+.menu a{padding:15px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:1.15rem;color:var(--cream)}
+.menu a:last-child{border:0;color:var(--gold)}
+.mclose{position:absolute;top:22px;inset-inline-start:24px;background:none;border:0;font-size:2.1rem;color:var(--gold);cursor:pointer;line-height:1}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:940;opacity:0;pointer-events:none;transition:.3s}
+.ovl.on{opacity:1;pointer-events:auto}
+
+/* HERO — split cinematic */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:120px 6% 60px;position:relative;z-index:2;background:radial-gradient(120% 120% at 100% 0,var(--bg-2),var(--bg))}
+.hero-copy .kick{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--gold);margin-bottom:14px}
+.hero-copy h1{font-size:clamp(2.8rem,6vw,5rem);color:var(--cream)}
+.hero-copy h1 .en{display:block;font-size:clamp(1rem,2.4vw,1.6rem);letter-spacing:8px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.hero-copy p{color:var(--muted);font-size:1.2rem;margin:26px 0 36px;max-width:440px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:8px;font-weight:700;font-size:1.05rem;cursor:pointer;transition:.3s;border:1.5px solid transparent}
+.btn-g{background:var(--gold);color:#231d16}
+.btn-g:hover{background:var(--gold-d);transform:translateY(-3px);box-shadow:0 16px 40px -14px rgba(216,178,95,.5)}
+.btn-l{border-color:var(--line);color:var(--cream)}
+.btn-l:hover{border-color:var(--gold);color:var(--gold)}
+.hero-media{position:relative;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:ken 24s ease-in-out infinite alternate}
+@keyframes ken{0%{transform:scale(1.08)}100%{transform:scale(1.22)}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,transparent 60%,var(--bg))}
+.hero-rating{position:absolute;bottom:30px;inset-inline-end:30px;display:flex;align-items:center;gap:10px;background:rgba(18,16,14,.75);backdrop-filter:blur(8px);border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:3}
+.hero-rating b{font-size:1.3rem;color:var(--gold)}
+.hero-rating span{font-size:.82rem;color:var(--muted)}
+.scroll-hint{position:absolute;bottom:26px;inset-inline-start:6%;color:var(--faint);font-size:.85rem;letter-spacing:2px;z-index:3;writing-mode:vertical-rl;text-orientation:mixed}
+
+/* marquee strip */
+.strip{background:var(--gold);color:#231d16;padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip .track{display:inline-block;animation:marq 26s linear infinite;font-weight:700;font-size:1.05rem}
+.strip .track span{margin:0 26px}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* sections */
+section{padding:100px 0;position:relative}
+.reveal{opacity:0;transform:translateY(40px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.sec-head{margin-bottom:56px}
+.sec-head .t{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:1.4rem}
+.sec-head h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:8px;color:var(--cream)}
+.sec-head.ctr{text-align:center;max-width:640px;margin-inline:auto;margin-bottom:56px}
+.sec-head p{color:var(--muted);font-size:1.1rem;margin-top:12px}
+
+/* SIGNATURE (comes right after hero — different order vs siteA) */
+.sig{background:var(--bg-2)}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.sig-media{position:relative;min-height:460px;overflow:hidden}
+.sig-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.8s}
+.sig-grid:hover .sig-media img{transform:scale(1.06)}
+.sig-body{padding:56px 50px;display:flex;flex-direction:column;justify-content:center;background:var(--panel)}
+.sig-body .badge{align-self:flex-start;background:rgba(216,178,95,.14);color:var(--gold);padding:7px 16px;border-radius:30px;font-weight:700;font-size:.85rem;margin-bottom:20px}
+.sig-body h3{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px}
+.sig-body p{color:var(--muted);font-size:1.12rem;margin-bottom:22px}
+.sig-body .btn-g{align-self:flex-start}
+
+/* about band */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-media{position:relative;height:520px}
+.about-media img{position:absolute;border-radius:16px;object-fit:cover;box-shadow:var(--shadow)}
+.about-media .m1{width:74%;height:74%;top:0;inset-inline-start:0;border:1px solid var(--line)}
+.about-media .m2{width:50%;height:46%;bottom:0;inset-inline-end:0;border:5px solid var(--panel)}
+.about-media .m3{position:absolute;bottom:8%;inset-inline-start:-4%;background:var(--gold);color:#231d16;padding:18px 22px;border-radius:14px;font-weight:800;text-align:center;box-shadow:var(--shadow)}
+.about-media .m3 b{font-size:1.8rem;display:block}
+.about-media .m3 span{font-size:.78rem;font-weight:700}
+.about-txt .t{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:1.4rem}
+.about-txt h2{font-size:clamp(2rem,5vw,3rem);margin:8px 0 18px}
+.about-txt p{color:var(--muted);font-size:1.13rem;margin-bottom:16px}
+.pillars{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
+.pillar{flex:1;min-width:130px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pillar i{font-size:1.5rem}.pillar b{display:block;margin-top:8px}.pillar span{font-size:.85rem;color:var(--faint)}
+
+/* MENU — list style (different from siteA cards) */
+.menu-sec{background:var(--bg-2)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 50px}
+.mitem{display:flex;gap:18px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+.mitem img{width:78px;height:78px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid var(--line)}
+.mitem .txt{flex:1}
+.mitem .txt .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mitem h4{font-size:1.15rem;color:var(--cream)}
+.mitem .price{color:var(--gold);font-weight:800;white-space:nowrap}
+.mitem p{color:var(--faint);font-size:.9rem;margin-top:2px}
+.dotfill{flex:1;border-bottom:1px dotted var(--line);margin:0 6px 5px}
+
+/* GALLERY — horizontal filmstrip + lightbox (different system vs masonry) */
+.film{display:flex;gap:16px;overflow-x:auto;padding-bottom:18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.film::-webkit-scrollbar{height:8px}
+.film::-webkit-scrollbar-thumb{background:var(--espresso);border-radius:8px}
+.film::-webkit-scrollbar-track{background:var(--panel)}
+.film .cell{flex:0 0 auto;width:330px;height:230px;border-radius:14px;overflow:hidden;scroll-snap-align:start;cursor:pointer;position:relative;border:1px solid var(--line)}
+.film .cell img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.film .cell:hover img{transform:scale(1.08)}
+.film .cell::after{content:"🔍";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,16,14,.5);opacity:0;transition:.3s;font-size:1.4rem}
+.film .cell:hover::after{opacity:1}
+.film-hint{text-align:center;color:var(--faint);font-size:.85rem;margin-top:8px}
+.lb{position:fixed;inset:0;background:rgba(8,7,6,.94);z-index:990;display:none;align-items:center;justify-content:center;padding:30px}
+.lb.on{display:flex}
+.lb img{max-width:92%;max-height:88%;border-radius:12px;box-shadow:var(--shadow)}
+.lb .x{position:absolute;top:24px;inset-inline-end:30px;color:var(--gold);font-size:2.4rem;cursor:pointer;line-height:1}
+.lb .arrow{position:absolute;top:50%;transform:translateY(-50%);color:var(--cream);font-size:2.6rem;cursor:pointer;background:rgba(33,28,24,.6);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s;border:1px solid var(--line)}
+.lb .arrow:hover{color:var(--gold)}
+.lb .prev{inset-inline-end:24px}.lb .next{inset-inline-start:24px}
+
+/* location */
+.loc-sec{background:var(--bg-2)}
+.loc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:stretch}
+.loc-info{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:40px}
+.loc-info h3{font-size:1.6rem;margin-bottom:22px;color:var(--cream)}
+.irow{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.irow:last-child{border:0}
+.irow .ic{font-size:1.4rem;width:32px;color:var(--gold)}
+.irow b{display:block;color:var(--cream)}.irow span{color:var(--muted);font-size:.95rem}
+.hoursB{list-style:none;margin-top:8px}
+.hoursB li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.hoursB li b{color:var(--gold)}
+.mapB{border-radius:20px;overflow:hidden;min-height:360px;border:1px solid var(--line)}
+.mapB iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.3) invert(.9) hue-rotate(180deg) contrast(.9) brightness(.9)}
+
+/* reservation */
+.res-sec{background:linear-gradient(180deg,var(--bg),var(--espresso))}
+.res-card{max-width:740px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:48px;box-shadow:var(--shadow)}
+.res-card .t{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:1.4rem}
+.res-card h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0 6px}
+.res-card>p{text-align:center;color:var(--muted);margin-bottom:32px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.95rem;color:var(--cream)}
+.field input,.field select,.field textarea{font-family:inherit;font-size:1rem;padding:14px 15px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--cream);transition:.25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--gold);background:var(--espresso)}
+.field textarea{resize:vertical;min-height:92px}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.res-card .btn-g{width:100%;justify-content:center;margin-top:6px;font-size:1.15rem;padding:16px}
+
+/* footer */
+footer{background:#0d0b09;padding:64px 0 26px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;margin-bottom:40px}
+footer .logo{font-size:1.6rem;font-weight:800;color:var(--cream)}
+footer .logo .en{display:block;color:var(--gold);font-size:.9rem}
+footer .fp{color:var(--faint);margin-top:14px;max-width:320px}
+footer h4{color:var(--gold);margin-bottom:16px;font-size:1.05rem}
+footer ul{list-style:none}footer ul li{margin-bottom:10px}
+footer ul a,footer ul span{color:var(--muted);transition:.3s}
+footer ul a:hover{color:var(--gold)}
+.fbot{border-top:1px solid var(--line);padding-top:22px;text-align:center;color:var(--faint);font-size:.86rem}
+
+/* whatsapp */
+.wa{position:fixed;bottom:26px;inset-inline-start:26px;width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);z-index:800;animation:pulse 2.4s infinite}
+.wa svg{width:32px;height:32px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+@media(max-width:960px){
+  .nav-pill nav{display:none}.burger{display:flex}
+  .hero{grid-template-columns:1fr}
+  .hero-media{min-height:44vh;order:-1}
+  .hero-copy{padding-top:100px}
+  .sig-grid,.about,.loc-grid{grid-template-columns:1fr}
+  .sig-media{min-height:320px}
+  .about-media{height:440px}
+  .menu-list{grid-template-columns:1fr}
+  .scroll-hint{display:none}
+}
+@media(max-width:560px){
+  .frm{grid-template-columns:1fr}
+  .film .cell{width:260px;height:190px}
+  .res-card{padding:28px}.sig-body{padding:38px 28px}
+  section{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="pre"><div class="m">تيلاد</div><div class="e">TELAD CAFÉ</div><div class="dot"><i></i><i></i><i></i></div></div>
+
+<header id="hdr">
+  <div class="nav-pill">
+    <a href="#home" class="logo">تيلاد <span class="en">Telad Café</span></a>
+    <nav>
+      <a href="#signature">الطبق المميّز</a>
+      <a href="#about">عنّا</a>
+      <a href="#menu">القائمة</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#location">الموقع</a>
+    </nav>
+    <a href="#reserve" class="cta">احجز</a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="ovl" id="ovl"></div>
+<div class="menu" id="mmenu">
+  <button class="mclose" id="mclose" aria-label="إغلاق">&times;</button>
+  <a href="#signature">الطبق المميّز</a>
+  <a href="#about">عنّا</a>
+  <a href="#menu">القائمة</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#location">الموقع</a>
+  <a href="#reserve">احجز طاولتك</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <span class="kick">مساء القهوة في جدة</span>
+    <h1><span class="en">TELAD</span>حين يهدأ<br>المساء، نبدأ</h1>
+    <p>قهوة مختصة، مطبخ حرفي، وأجواء دافئة على شاطئ جدة — تجربة تُعاش بعد غروب الشمس.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn btn-g">احجز طاولتك</a>
+      <a href="#signature" class="btn btn-l">الطبق المميّز</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="assets/img/p10.jpg" alt="أجواء تيلاد المسائية">
+    <div class="hero-rating"><b>٤٫٣ ★</b><span>على خرائط جوجل</span></div>
+  </div>
+  <span class="scroll-hint">SCROLL ↓</span>
+</section>
+
+<div class="strip"><div class="track">
+  <span>☕ قهوة مختصة</span><span>·</span><span>🔥 برجر الفحم</span><span>·</span><span>🥐 مخبوزات طازجة</span><span>·</span><span>🍰 حلويات المنزل</span><span>·</span><span>🌙 مفتوح حتى الواحدة ليلاً</span><span>·</span>
+  <span>☕ قهوة مختصة</span><span>·</span><span>🔥 برجر الفحم</span><span>·</span><span>🥐 مخبوزات طازجة</span><span>·</span><span>🍰 حلويات المنزل</span><span>·</span><span>🌙 مفتوح حتى الواحدة ليلاً</span><span>·</span>
+</div></div>
+
+<!-- SIGNATURE first (order differs from siteA) -->
+<section class="sig" id="signature">
+  <div class="wrap">
+    <div class="sec-head ctr reveal"><span class="t">توقيع تيلاد</span><h2>برجر الفحم</h2></div>
+    <div class="sig-grid reveal">
+      <div class="sig-media"><img src="assets/img/p16.jpg" alt="برجر الفحم من تيلاد"></div>
+      <div class="sig-body">
+        <span class="badge">الأكثر طلباً</span>
+        <h3>خبز فحمي · لحم طازج · صوص خاص</h3>
+        <p>برجر بخبز فحمي داكن يخفي بداخله لحماً طازجاً وجبنة ذائبة وصوص المنزل الخاص، يُقدَّم مع بطاطس مقرمشة. توقيع تيلاد الذي يعود إليه ضيوفنا مراراً.</p>
+        <a href="#reserve" class="btn btn-g">جرّبه الليلة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-media reveal">
+      <img class="m1" src="assets/img/p17.jpg" alt="داخلية تيلاد المسائية">
+      <img class="m2" src="assets/img/p05.jpg" alt="تفاصيل ديكور تيلاد">
+      <div class="m3"><b>٤٫٣★</b><span>تقييم جوجل</span></div>
+    </div>
+    <div class="about-txt reveal">
+      <span class="t">قصتنا</span>
+      <h2>مكان يُشبه المساء الهادئ</h2>
+      <p>تيلاد ليس مجرد مقهى — بل مساحة تجمع بين ضوء خافت، وقهوة مختصة، ومطبخ حرفي يُحضّر بحبّ. صُمّم كل ركن ليكون ملاذاً بعد يوم طويل.</p>
+      <p>على شاطئ جدة، نفتح أبوابنا من الصباح حتى منتصف الليل لنمنحك تجربة تستحق التوقف عندها في أي وقت من اليوم.</p>
+      <div class="pillars">
+        <div class="pillar"><i>☕</i><b>قهوة مختصة</b><span>حبوب مُحمّصة بعناية</span></div>
+        <div class="pillar"><i>🌙</i><b>أجواء مسائية</b><span>ضوء خافت ودفء</span></div>
+        <div class="pillar"><i>🍽️</i><b>مطبخ حرفي</b><span>طازج يومياً</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="t">قائمتنا</span><h2>مختارات من تيلاد</h2></div>
+    <div class="menu-list">
+      <div class="mitem reveal"><img src="assets/img/p22.jpg" alt="لاتيه"><div class="txt"><div class="top"><h4>لاتيه مختص</h4><span class="dotfill"></span><span class="price">١٨ ﷼</span></div><p>إسبريسو مخملي مع حليب مرغى وفن لاتيه.</p></div></div>
+      <div class="mitem reveal"><img src="assets/img/p23.jpg" alt="برجر وبطاطس"><div class="txt"><div class="top"><h4>برجر الفحم + بطاطس</h4><span class="dotfill"></span><span class="price">٤٩ ﷼</span></div><p>خبز فحمي، لحم طازج، صوص خاص وبطاطس مقرمشة.</p></div></div>
+      <div class="mitem reveal"><img src="assets/img/p13.jpg" alt="إيقز بنديكت"><div class="txt"><div class="top"><h4>إيقز بنديكت</h4><span class="dotfill"></span><span class="price">٣٨ ﷼</span></div><p>بيض مسلوق برفق على قاعدة مقرمشة وصوص هولانديز.</p></div></div>
+      <div class="mitem reveal"><img src="assets/img/p20.jpg" alt="حمص وخبز"><div class="txt"><div class="top"><h4>حمص بيروتي</h4><span class="dotfill"></span><span class="price">٢٦ ﷼</span></div><p>حمص كريمي بزيت الزيتون يُقدَّم مع خبز دافئ.</p></div></div>
+      <div class="mitem reveal"><img src="assets/img/p18.jpg" alt="ستيكي توفي"><div class="txt"><div class="top"><h4>ستيكي توفي</h4><span class="dotfill"></span><span class="price">٣٦ ﷼</span></div><p>كيكة تمر دافئة بصوص التوفي وآيس كريم الفانيليا.</p></div></div>
+      <div class="mitem reveal"><img src="assets/img/p24.jpg" alt="براوني"><div class="txt"><div class="top"><h4>براوني بالآيس كريم</h4><span class="dotfill"></span><span class="price">٣٤ ﷼</span></div><p>براوني دافئ غني مع كرة آيس كريم باردة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head ctr reveal"><span class="t">المعرض</span><h2>لحظات من تيلاد</h2><p>اسحب أفقياً — أو اضغط أي صورة لعرضها.</p></div>
+    <div class="film reveal" id="film">
+      <div class="cell"><img src="assets/img/p10.jpg" alt="داخلية تيلاد"></div>
+      <div class="cell"><img src="assets/img/p08.jpg" alt="فطور تيلاد"></div>
+      <div class="cell"><img src="assets/img/p07.jpg" alt="حلى تيلاد"></div>
+      <div class="cell"><img src="assets/img/p02.jpg" alt="إطلالة ليلية"></div>
+      <div class="cell"><img src="assets/img/p21.jpg" alt="فطور فاخر"></div>
+      <div class="cell"><img src="assets/img/p09.jpg" alt="بروشيتا"></div>
+      <div class="cell"><img src="assets/img/p14.jpg" alt="لبنة وخبز"></div>
+      <div class="cell"><img src="assets/img/p06.jpg" alt="توست شوكولاتة"></div>
+      <div class="cell"><img src="assets/img/p19.jpg" alt="وافل"></div>
+      <div class="cell"><img src="assets/img/p01.jpg" alt="قهوة تيلاد"></div>
+      <div class="cell"><img src="assets/img/p05.jpg" alt="ديكور"></div>
+    </div>
+    <p class="film-hint">← اسحب لاستعراض المزيد →</p>
+  </div>
+</section>
+
+<section class="loc-sec" id="location">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="t">زورونا</span><h2>الموقع وساعات العمل</h2></div>
+    <div class="loc-grid">
+      <div class="loc-info reveal">
+        <h3>معلومات التواصل</h3>
+        <div class="irow"><span class="ic">📍</span><div><b>العنوان</b><span>حي الشاطئ، جدة — السعودية</span></div></div>
+        <div class="irow"><span class="ic">📱</span><div><b>الهاتف / واتساب</b><span>0593928078</span></div></div>
+        <div class="irow"><span class="ic">⭐</span><div><b>التقييم</b><span>٤٫٣ على خرائط جوجل</span></div></div>
+        <ul class="hoursB">
+          <li>السبت – الخميس <b>٧:٠٠ ص – ١:٠٠ ص</b></li>
+          <li>الجمعة <b>١:٠٠ م – ١:٠٠ ص</b></li>
+        </ul>
+      </div>
+      <div class="mapB reveal">
+        <iframe src="https://www.google.com/maps?q=Telad%20Cafe%20Jeddah&z=15&output=embed" loading="lazy" title="موقع تيلاد"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="res-sec" id="reserve">
+  <div class="wrap">
+    <div class="res-card reveal">
+      <span class="t">احجز الآن</span>
+      <h2>طاولتك تنتظرك في تيلاد</h2>
+      <p>أرسل تفاصيل حجزك وسنؤكّده عبر واتساب.</p>
+      <form class="frm" id="resForm" onsubmit="return sendWA(event)">
+        <div class="field"><label>الاسم</label><input type="text" id="f_name" placeholder="اسمك الكريم" required></div>
+        <div class="field"><label>نوع الطلب</label>
+          <select id="f_type" required>
+            <option value="">اختر</option>
+            <option>حجز طاولة</option><option>طلب استلام</option><option>مناسبة خاصة</option>
+          </select>
+        </div>
+        <div class="field"><label>عدد الضيوف</label>
+          <select id="f_guests" required>
+            <option value="">اختر العدد</option>
+            <option>شخص واحد</option><option>شخصان</option><option>٣ – ٤</option><option>٥ – ٦</option><option>أكثر من ٦</option>
+          </select>
+        </div>
+        <div class="field"><label>التاريخ والوقت</label><input type="datetime-local" id="f_when" required></div>
+        <div class="field full"><label>ملاحظات (اختياري)</label><textarea id="f_note" placeholder="طلب خاص، تفضيل جلسة، مناسبة..."></textarea></div>
+        <div class="field full"><button type="submit" class="btn btn-g">إرسال عبر واتساب</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">تيلاد <span class="en">Telad Café</span></div>
+        <p class="fp">قهوة مختصة ومطبخ حرفي في أجواء مسائية دافئة على شاطئ جدة.</p>
+      </div>
+      <div>
+        <h4>تصفّح</h4>
+        <ul>
+          <li><a href="#signature">الطبق المميّز</a></li>
+          <li><a href="#menu">القائمة</a></li>
+          <li><a href="#gallery">المعرض</a></li>
+          <li><a href="#reserve">احجز</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://wa.me/966593928078" target="_blank" rel="noopener">واتساب · 0593928078</a></li>
+          <li><span>حي الشاطئ، جدة</span></li>
+          <li><span>يومياً ٧ ص – ١ ص</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">© ٢٠٢٦ تيلاد · <span class="en gold">Telad Café</span> — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966593928078" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.518 5.26l-.999 3.648 3.98-.999zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.767.967-.94 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- lightbox -->
+<div class="lb" id="lb">
+  <span class="x" id="lbx">&times;</span>
+  <span class="arrow prev" id="lbprev">‹</span>
+  <img id="lbimg" src="" alt="صورة تيلاد">
+  <span class="arrow next" id="lbnext">›</span>
+</div>
+
+<script>
+window.addEventListener('load',()=>{const p=document.getElementById('pre');p.style.transition='opacity .5s';p.style.opacity='0';setTimeout(()=>p.style.display='none',520);});
+
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll);onScroll();
+
+const mm=document.getElementById('mmenu'),ovl=document.getElementById('ovl');
+const openM=()=>{mm.classList.add('open');ovl.classList.add('on');};
+const closeM=()=>{mm.classList.remove('open');ovl.classList.remove('on');};
+document.getElementById('burger').addEventListener('click',openM);
+document.getElementById('mclose').addEventListener('click',closeM);
+ovl.addEventListener('click',closeM);
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),700);
+addEventListener('scroll',()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight-60)el.classList.add('in');}),{passive:true});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();closeM();t.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));if(t.classList.contains('reveal'))t.classList.add('in');const y=t.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:'smooth'});});});
+
+addEventListener('load',()=>document.querySelectorAll('#reserve .reveal').forEach(el=>el.classList.add('in')));
+
+// lightbox
+const cells=[...document.querySelectorAll('#film .cell img')];
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+let ci=0;
+const show=i=>{ci=(i+cells.length)%cells.length;lbimg.src=cells[ci].src;lb.classList.add('on');};
+cells.forEach((c,i)=>c.parentElement.addEventListener('click',()=>show(i)));
+document.getElementById('lbx').addEventListener('click',()=>lb.classList.remove('on'));
+document.getElementById('lbnext').addEventListener('click',()=>show(ci+1));
+document.getElementById('lbprev').addEventListener('click',()=>show(ci-1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on');});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(ci+1);if(e.key==='ArrowRight')show(ci-1);});
+
+function sendWA(e){
+  e.preventDefault();
+  const n=document.getElementById('f_name').value.trim();
+  const ty=document.getElementById('f_type').value;
+  const g=document.getElementById('f_guests').value;
+  const w=document.getElementById('f_when').value;
+  const note=document.getElementById('f_note').value.trim();
+  let msg='مرحباً تيلاد 🌙، تفاصيل طلبي:%0a';
+  msg+='• الاسم: '+n+'%0a';
+  msg+='• نوع الطلب: '+ty+'%0a';
+  msg+='• عدد الضيوف: '+g+'%0a';
+  msg+='• التاريخ والوقت: '+w+'%0a';
+  if(note)msg+='• ملاحظات: '+note+'%0a';
+  window.open('https://wa.me/966593928078?text='+msg,'_blank');
+  return false;
+}
+</script>
+</body>
+</html>
